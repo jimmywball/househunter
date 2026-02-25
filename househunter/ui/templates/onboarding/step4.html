@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Step 4: Property Criteria — HouseHunter{% endblock %}
+{% block content %}
+<div class="onboarding-wrapper">
+  {% include "partials/progress.html" %}
+
+  <form hx-get="/onboarding/step/5" hx-target="#onboarding-wrapper" hx-push-url="true">
+    <div class="card">
+      <h2>Property Criteria</h2>
+      <p class="hint">Define what the property itself should look like.</p>
+
+      <div class="form-grid">
+        <label class="form-label">
+          Max budget (JPY)
+          <input type="number" name="max_price" class="form-input"
+                 placeholder="e.g. 5000000 (¥5M)" min="0" step="100000" />
+        </label>
+
+        <label class="form-label checkbox-label">
+          <input type="checkbox" name="free_listings_only" value="true" />
+          Include free / ¥0 listings (gifted properties)
+        </label>
+
+        <label class="form-label">
+          Min land area (sqm)
+          <input type="number" name="min_land_sqm" class="form-input"
+                 placeholder="e.g. 200" min="0" />
+        </label>
+
+        <label class="form-label">
+          Structure type
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" name="structure_types[]" value="kominka" />
+              Traditional kominka (古民家)
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="structure_types[]" value="modern" />
+              Modern / western-style
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="structure_types[]" value="land_only" />
+              Land only (no structure)
+            </label>
+          </div>
+        </label>
+
+        <label class="form-label">
+          Max acceptable condition
+          <select name="max_condition_level" class="form-select">
+            <option value="">Any condition (including ruins)</option>
+            <option value="1">Move-in ready only</option>
+            <option value="2">Light fixer-upper or better</option>
+            <option value="3">Major renovation or better</option>
+            <option value="4">Any — ruin OK</option>
+          </select>
+        </label>
+
+        <label class="form-label checkbox-label">
+          <input type="checkbox" name="municipality_program_required" value="true" />
+          Only show properties with renovation subsidies or residency incentives
+        </label>
+      </div>
+
+      <!-- Hidden JSON collectors -->
+      <input type="hidden" name="structure_types" id="structure-types-json" value="[]" />
+    </div>
+
+    <div class="step-nav">
+      <a href="/onboarding/step/3" class="btn btn-ghost">&larr; Back</a>
+      <button type="submit" class="btn btn-primary">Next: Alerts &rarr;</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.querySelector('form').addEventListener('submit', function() {
+    const types = [...document.querySelectorAll('[name="structure_types[]"]:checked')].map(el => el.value);
+    document.getElementById('structure-types-json').value = JSON.stringify(types);
+  });
+</script>
+{% endblock %}

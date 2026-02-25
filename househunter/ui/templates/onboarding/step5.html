@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Step 5: Alerts — HouseHunter{% endblock %}
+{% block content %}
+<div class="onboarding-wrapper">
+  {% include "partials/progress.html" %}
+
+  <form method="POST" action="/onboarding/complete">
+    <!-- Carry forward all prior step data via hidden fields -->
+    <div id="carried-data"></div>
+
+    <div class="card">
+      <h2>Alert Preferences</h2>
+      <p class="hint">Where should we send your akiya alerts?</p>
+
+      <div class="form-grid">
+        <label class="form-label">
+          Search name
+          <input type="text" name="search_name" class="form-input"
+                 placeholder="e.g. My Nagano Search" value="My Akiya Search" required />
+        </label>
+
+        <label class="form-label">
+          Email address
+          <input type="email" name="notify_email" class="form-input"
+                 placeholder="you@example.com" required />
+        </label>
+
+        <label class="form-label">
+          Alert frequency
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="alert_frequency" value="immediate" checked />
+              Immediately — as soon as a match is found
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="alert_frequency" value="daily" />
+              Daily digest — one email per day
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="alert_frequency" value="weekly" />
+              Weekly digest — one email per week
+            </label>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <a href="/onboarding/step/4" class="btn btn-ghost">&larr; Back</a>
+      <button type="submit" class="btn btn-primary btn-lg">Start watching &rarr;</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

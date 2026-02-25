@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — HouseHunter{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <a href="/" class="btn btn-primary">+ New Search</a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">{{ total_properties }}</div>
+      <div class="stat-label">Active listings tracked</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ pending_ai }}</div>
+      <div class="stat-label">Pending AI analysis</div>
+    </div>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar">
+    <form hx-get="/dashboard/properties"
+          hx-target="#property-list"
+          hx-push-url="false"
+          class="filters-form">
+      <input type="text" name="prefecture" placeholder="Prefecture (e.g. 長野県)"
+             class="form-input filter-input" />
+      <input type="number" name="max_price" placeholder="Max price (¥)"
+             class="form-input filter-input" />
+      <select name="condition" class="form-select filter-select">
+        <option value="">Any condition</option>
+        <option value="move_in">Move-in ready</option>
+        <option value="light_fixer">Light fixer</option>
+        <option value="major_reno">Major renovation</option>
+        <option value="ruin">Ruin</option>
+      </select>
+      <button type="submit" class="btn btn-secondary">Filter</button>
+    </form>
+  </div>
+
+  <!-- Property list (loaded via HTMX or directly) -->
+  <div id="property-list"
+       hx-get="/dashboard/properties"
+       hx-trigger="load"
+       hx-swap="innerHTML">
+    <div class="loading">Loading properties&hellip;</div>
+  </div>
+</div>
+{% endblock %}

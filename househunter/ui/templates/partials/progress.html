@@ -1,0 +1,20 @@
+<div class="progress-bar">
+  <div class="progress-steps">
+    {% set steps = [
+      (1, "Region"),
+      (2, "Services"),
+      (3, "Utilities"),
+      (4, "Property"),
+      (5, "Alerts"),
+    ] %}
+    {% for num, label in steps %}
+    <div class="progress-step {% if step == num %}active{% elif step > num %}done{% endif %}">
+      <div class="step-dot">{% if step > num %}&#10003;{% else %}{{ num }}{% endif %}</div>
+      <span class="step-label">{{ label }}</span>
+    </div>
+    {% if not loop.last %}
+    <div class="progress-connector {% if step > num %}done{% endif %}"></div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>

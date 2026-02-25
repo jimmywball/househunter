@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}HouseHunter — Akiya Scout{% endblock %}</title>
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">
+        <span class="logo-kanji">空き家</span>
+        <span class="logo-text">HouseHunter</span>
+      </a>
+      <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/dashboard/searches">My Searches</a>
+        <a href="/">New Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>HouseHunter sources data from official Japanese municipal akiya banks.
+         We respect robots.txt and rate-limit all requests.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

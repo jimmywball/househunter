@@ -1,0 +1,41 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+jinja2==3.1.5
+itsdangerous==2.2.0
+
+# HTTP + scraping
+httpx==0.28.1
+beautifulsoup4==4.13.3
+lxml==5.3.1
+requests-cache==1.2.1
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.0
+aiosqlite==0.20.0
+
+# Scheduling
+apscheduler==3.10.4
+
+# AI
+anthropic==0.42.0
+
+# Geo
+geopy==2.4.1
+
+# Email
+aiosmtplib==3.0.2
+
+# Config / utils
+python-dotenv==1.0.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+tenacity==9.0.0
+feedparser==6.0.11
+
+# Dev
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx[test]

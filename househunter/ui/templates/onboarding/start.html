@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Find Your Akiya — HouseHunter{% endblock %}
+{% block content %}
+<div class="hero">
+  <div class="container hero-inner">
+    <h1>Find your akiya<br /><span class="hero-sub">before anyone else does.</span></h1>
+    <p class="hero-desc">
+      HouseHunter scans official Japanese municipal akiya banks every few hours
+      and alerts you the moment a property matching your criteria appears —
+      no middlemen, no aggregator lag.
+    </p>
+    <a href="/onboarding/step/1" class="btn btn-primary btn-lg">
+      Set up my search &rarr;
+    </a>
+  </div>
+</div>
+
+<section class="how-it-works container">
+  <h2>How it works</h2>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Tell us what you want</h3>
+      <p>Region, climate, price, condition — define your ideal property in a 5-step wizard.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>We scan the source</h3>
+      <p>Every 6 hours we scrape official municipal akiya banks across Japan.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>AI parses the Japanese</h3>
+      <p>Claude reads the listings, classifies condition, and extracts key details.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>You get alerted first</h3>
+      <p>Email alert the moment a match appears — before aggregators pick it up.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

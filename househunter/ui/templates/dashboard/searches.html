@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}My Searches — HouseHunter{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="dashboard-header">
+    <h1>My Searches</h1>
+    <a href="/" class="btn btn-primary">+ New Search</a>
+  </div>
+
+  {% if profiles %}
+  <div class="searches-list">
+    {% for p in profiles %}
+    <div class="search-card">
+      <div class="search-card-header">
+        <h3>{{ p.name }}</h3>
+        <button class="btn btn-ghost btn-sm"
+                hx-delete="/api/profiles/{{ p.id }}"
+                hx-target="closest .search-card"
+                hx-swap="outerHTML"
+                hx-confirm="Delete this search?">
+          Delete
+        </button>
+      </div>
+      <div class="search-card-body">
+        <div class="search-detail">
+          <span class="label">Email</span>
+          <span>{{ p.notify_email }}</span>
+        </div>
+        <div class="search-detail">
+          <span class="label">Alerts</span>
+          <span>{{ p.alert_frequency | title }}</span>
+        </div>
+        {% if p.regions() %}
+        <div class="search-detail">
+          <span class="label">Regions</span>
+          <span>{{ p.regions() | join(", ") }}</span>
+        </div>
+        {% endif %}
+        {% if p.max_price %}
+        <div class="search-detail">
+          <span class="label">Max price</span>
+          <span>¥{{ "{:,}".format(p.max_price) }}</span>
+        </div>
+        {% endif %}
+        {% if p.max_condition_level %}
+        <div class="search-detail">
+          <span class="label">Condition</span>
+          <span>{{ ["", "Move-in", "Light fixer+", "Major reno+", "Any"][p.max_condition_level] }}</span>
+        </div>
+        {% endif %}
+        <div class="search-detail">
+          <span class="label">Created</span>
+          <span>{{ p.created_at.strftime("%Y-%m-%d") if p.created_at else "—" }}</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>No saved searches yet.</p>
+    <a href="/" class="btn btn-primary">Create your first search</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

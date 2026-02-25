@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}{{ prop.title or "Property Detail" }} — HouseHunter{% endblock %}
+{% block content %}
+<div class="container detail-wrapper">
+  <div class="detail-back">
+    <a href="/dashboard" class="btn btn-ghost">&larr; Back to listings</a>
+  </div>
+
+  <div class="detail-grid">
+    <!-- Left: Photos -->
+    <div class="detail-photos">
+      {% set images = prop.images() %}
+      {% if images %}
+      <div class="photo-main">
+        <img src="{{ images[0] }}" alt="Main photo" id="main-photo" />
+      </div>
+      {% if images | length > 1 %}
+      <div class="photo-thumbs">
+        {% for img in images[1:6] %}
+        <img src="{{ img }}" alt="Photo {{ loop.index + 1 }}"
+             onclick="document.getElementById('main-photo').src='{{ img }}'"
+             class="photo-thumb" />
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% else %}
+      <div class="photo-placeholder">
+        <span>空き家</span>
+        <p>No photos available</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right: Details -->
+    <div class="detail-info">
+      <div class="detail-badges">
+        <span class="badge badge--{{ prop.condition_label or 'unknown' }}">
+          {{ prop.condition_label | replace("_", " ") | title if prop.condition_label else "Unclassified" }}
+        </span>
+        {% if prop.municipality_program %}
+        <span class="badge badge--program">Subsidy / Incentive Program</span>
+        {% endif %}
+        {% if prop.is_free %}
+        <span class="badge badge--free">Free property</span>
+        {% endif %}
+      </div>
+
+      <h1 class="detail-title">{{ prop.title or "Unnamed listing" }}</h1>
+
+      <div class="detail-price">
+        {% if prop.is_free %}
+          <strong class="price--free">Free (gifted property)</strong>
+        {% elif prop.price %}
+          ¥{{ "{:,}".format(prop.price) }}
+        {% else %}
+          Price not listed
+        {% endif %}
+      </div>
+
+      <table class="detail-table">
+        <tbody>
+          <tr><th>Prefecture</th><td>{{ prop.prefecture or "—" }}</td></tr>
+          <tr><th>City / Town</th><td>{{ prop.city or "—" }}</td></tr>
+          <tr><th>Address</th><td>{{ prop.address or "—" }}</td></tr>
+          <tr><th>Land area</th>
+              <td>{% if prop.land_area_sqm %}{{ prop.land_area_sqm | int }}㎡{% else %}—{% endif %}</td></tr>
+          <tr><th>Building area</th>
+              <td>{% if prop.building_area_sqm %}{{ prop.building_area_sqm | int }}㎡{% else %}—{% endif %}</td></tr>
+          <tr><th>Structure type</th><td>{{ prop.structure_type | replace("_", " ") | title if prop.structure_type else "—" }}</td></tr>
+          <tr><th>Year built</th><td>{{ prop.year_built or "—" }}</td></tr>
+          <tr><th>Climate zone</th><td>{{ prop.climate_zone | replace("_", " ") | title if prop.climate_zone else "—" }}</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Infrastructure</h3>
+      <div class="infra-grid">
+        {% macro yn(val) %}{% if val is none %}?{% elif val %}Yes{% else %}No{% endif %}{% endmacro %}
+        <div class="infra-item"><span>Mains water</span> {{ yn(prop.has_mains_water) }}</div>
+        <div class="infra-item"><span>City sewage</span> {{ yn(prop.has_city_sewage) }}</div>
+        <div class="infra-item"><span>Natural gas</span> {{ yn(prop.has_gas) }}</div>
+        <div class="infra-item"><span>LP gas</span> {{ yn(prop.has_lp_gas) }}</div>
+        <div class="infra-item"><span>Air con</span> {{ yn(prop.has_ac) }}</div>
+        <div class="infra-item"><span>Broadband</span> {{ yn(prop.broadband_available) }}</div>
+      </div>
+
+      <h3>Distances (estimated)</h3>
+      <div class="distances-grid">
+        <div><span>Grocery</span> {{ prop.nearest_grocery_min ~ " min" if prop.nearest_grocery_min else "Unknown" }}</div>
+        <div><span>Hospital</span> {{ prop.nearest_hospital_min ~ " min" if prop.nearest_hospital_min else "Unknown" }}</div>
+        <div><span>Station</span> {{ prop.nearest_station_min ~ " min" if prop.nearest_station_min else "Unknown" }}</div>
+      </div>
+
+      {% if prop.municipality_program_details %}
+      <h3>Municipality Program</h3>
+      <p class="program-details">{{ prop.municipality_program_details }}</p>
+      {% endif %}
+
+      <div class="detail-source">
+        <p>Source: <strong>{{ prop.source_name | replace("_", " ") }}</strong></p>
+        <p>First seen: {{ prop.first_seen_at.strftime("%Y-%m-%d") if prop.first_seen_at else "—" }}</p>
+        <a href="{{ prop.source_url }}" target="_blank" class="btn btn-primary">
+          View original listing &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {% if prop.lat and prop.lng %}
+  <div class="detail-map">
+    <h3>Approximate Location</h3>
+    <!-- Leaflet map — OSM tiles, no API key -->
+    <div id="map" style="height:300px; border-radius:8px;"></div>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      const map = L.map('map').setView([{{ prop.lat }}, {{ prop.lng }}], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+      L.marker([{{ prop.lat }}, {{ prop.lng }}]).addTo(map)
+        .bindPopup("{{ prop.city or prop.prefecture or 'Property location' }}");
+    </script>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Step 3: Utilities — HouseHunter{% endblock %}
+{% block content %}
+<div class="onboarding-wrapper">
+  {% include "partials/progress.html" %}
+
+  <form hx-get="/onboarding/step/4" hx-target="#onboarding-wrapper" hx-push-url="true">
+    <div class="card">
+      <h2>Utilities &amp; Infrastructure</h2>
+      <p class="hint">Many rural akiya rely on wells and septic — flag if mains utilities matter to you.</p>
+
+      <div class="form-grid">
+        <label class="form-label">
+          Water supply
+          <select name="water_pref" class="form-select">
+            <option value="">No preference</option>
+            <option value="mains">Mains / city water only</option>
+            <option value="well_ok">Well water OK</option>
+          </select>
+        </label>
+
+        <label class="form-label">
+          Sewage
+          <select name="sewage_pref" class="form-select">
+            <option value="">No preference</option>
+            <option value="city">City sewage only</option>
+            <option value="septic_ok">Septic / jokaso OK</option>
+          </select>
+        </label>
+
+        <label class="form-label">
+          Gas
+          <select name="gas_pref" class="form-select">
+            <option value="">No preference</option>
+            <option value="natural">Natural gas only</option>
+            <option value="lp_ok">LP (propane) gas OK</option>
+            <option value="all_electric">All-electric preferred</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="mains_water_required" value="true" />
+          Mains water is a hard requirement
+        </label>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <a href="/onboarding/step/2" class="btn btn-ghost">&larr; Back</a>
+      <button type="submit" class="btn btn-primary">Next: Property &rarr;</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

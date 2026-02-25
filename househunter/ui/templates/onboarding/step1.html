@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Step 1: Region — HouseHunter{% endblock %}
+{% block content %}
+<div class="onboarding-wrapper">
+  {% include "partials/progress.html" %}
+
+  <form id="onboarding-form" hx-get="/onboarding/step/2" hx-target="#onboarding-wrapper" hx-push-url="true">
+    <div class="card">
+      <h2>Where in Japan are you looking?</h2>
+      <p class="hint">Select one or more regions or prefectures. Leave blank to search all of Japan.</p>
+
+      <fieldset class="region-grid">
+        <legend>Region</legend>
+        {% set regions = [
+          ("Tohoku", "東北", "Akita, Aomori, Iwate, Miyagi, Yamagata, Fukushima"),
+          ("Kanto", "関東", "Tokyo, Kanagawa, Chiba, Saitama, Ibaraki, Tochigi, Gunma"),
+          ("Chubu", "中部", "Niigata, Toyama, Ishikawa, Fukui, Nagano, Yamanashi, Shizuoka, Aichi, Gifu"),
+          ("Kansai", "関西", "Osaka, Kyoto, Hyogo, Nara, Wakayama, Mie, Shiga"),
+          ("Chugoku", "中国", "Hiroshima, Okayama, Yamaguchi, Tottori, Shimane"),
+          ("Shikoku", "四国", "Tokushima, Kagawa, Ehime, Kochi"),
+          ("Kyushu", "九州", "Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima"),
+          ("Hokkaido", "北海道", "Hokkaido"),
+          ("Okinawa", "沖縄", "Okinawa"),
+        ] %}
+        {% for eng, jp, desc in regions %}
+        <label class="region-chip">
+          <input type="checkbox" name="region_select" value="{{ eng }}" />
+          <span class="chip-label">
+            <span class="chip-jp">{{ jp }}</span>
+            <span class="chip-en">{{ eng }}</span>
+          </span>
+          <span class="chip-desc">{{ desc }}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+
+      <fieldset class="climate-grid">
+        <legend>Climate preference</legend>
+        {% set climates = [
+          ("heavy_snow", "Heavy snow winters", "Tohoku, Niigata, Hokkaido — deep rural, low prices"),
+          ("mild_snow", "Mild snow winters", "Nagano, Kyoto mountains — 4 seasons without extremes"),
+          ("snow_free", "Snow-free winters", "Kansai, Shikoku, Kyushu coasts"),
+          ("pacific", "Pacific coast", "Warm, humid, good surf — Izu, Kochi, Wakayama"),
+          ("mountain", "Mountain interior", "Cool summers, clear air — Nagano, Yamanashi"),
+        ] %}
+        {% for val, label, desc in climates %}
+        <label class="climate-chip">
+          <input type="checkbox" name="climate_zones[]" value="{{ val }}" />
+          <span class="chip-label">{{ label }}</span>
+          <span class="chip-desc">{{ desc }}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+
+      <!-- Hidden field that collects checked regions as JSON -->
+      <input type="hidden" name="regions" id="regions-json" value="[]" />
+      <input type="hidden" name="climate_zones" id="climate-json" value="[]" />
+    </div>
+
+    <div class="step-nav">
+      <span></span>
+      <button type="submit" class="btn btn-primary">Next: Location &amp; Services &rarr;</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Collect checkbox values into JSON hidden inputs before submit
+  document.getElementById('onboarding-form').addEventListener('submit', function() {
+    const regions = [...document.querySelectorAll('[name="region_select"]:checked')].map(el => el.value);
+    const climates = [...document.querySelectorAll('[name="climate_zones[]"]:checked')].map(el => el.value);
+    document.getElementById('regions-json').value = JSON.stringify(regions);
+    document.getElementById('climate-json').value = JSON.stringify(climates);
+  });
+</script>
+{% endblock %}

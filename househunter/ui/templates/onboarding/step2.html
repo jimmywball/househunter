@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Step 2: Location & Services — HouseHunter{% endblock %}
+{% block content %}
+<div class="onboarding-wrapper">
+  {% include "partials/progress.html" %}
+
+  <form hx-get="/onboarding/step/3" hx-target="#onboarding-wrapper" hx-push-url="true" hx-include="#step1-data">
+    <input type="hidden" id="step1-data" name="step1" value="" />
+
+    <div class="card">
+      <h2>Location &amp; Services</h2>
+      <p class="hint">How far is too far for everyday errands?</p>
+
+      <div class="form-grid">
+        <label class="form-label">
+          Nearest grocery store
+          <select name="max_grocery_min" class="form-select">
+            <option value="">Don't care</option>
+            <option value="5">Within 5 min drive</option>
+            <option value="15">Within 15 min drive</option>
+            <option value="30">Within 30 min drive</option>
+            <option value="60">Within 1 hour</option>
+          </select>
+        </label>
+
+        <label class="form-label">
+          Nearest hospital / clinic
+          <select name="max_hospital_min" class="form-select">
+            <option value="">Don't care</option>
+            <option value="30">Within 30 min</option>
+            <option value="60">Within 1 hour</option>
+            <option value="90">Within 90 min</option>
+          </select>
+        </label>
+
+        <label class="form-label">
+          Train / transit access
+          <select name="transit_required" class="form-select">
+            <option value="rural_ok">Rural / no transit OK</option>
+            <option value="30min_drive">Station within 30 min by car</option>
+            <option value="walking">Walking distance to station</option>
+          </select>
+        </label>
+
+        <label class="form-label">
+          Development level
+          <select name="development_level" class="form-select">
+            <option value="">Any</option>
+            <option value="remote_rural">Remote rural — deep countryside</option>
+            <option value="small_town">Small town — some shops, quiet</option>
+            <option value="small_city">Small city — more amenities</option>
+          </select>
+        </label>
+
+        <label class="form-label checkbox-label">
+          <input type="checkbox" name="broadband_required" value="true" />
+          Fiber/broadband internet required
+        </label>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <a href="/onboarding/step/1" class="btn btn-ghost">&larr; Back</a>
+      <button type="submit" class="btn btn-primary">Next: Utilities &rarr;</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

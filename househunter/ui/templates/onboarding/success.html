@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Search Saved — HouseHunter{% endblock %}
+{% block content %}
+<div class="container success-wrapper">
+  <div class="success-card">
+    <div class="success-icon">&#10003;</div>
+    <h1>You're all set!</h1>
+    <p>
+      Your search <strong>{{ profile.name }}</strong> is active.
+      We'll email <strong>{{ profile.notify_email }}</strong>
+      {% if profile.alert_frequency == 'immediate' %}immediately when{% elif profile.alert_frequency == 'daily' %}in a daily digest with{% else %}in a weekly digest with{% endif %}
+      matching akiya are found.
+    </p>
+    <p class="hint">
+      We scan official municipal akiya banks every {{ config.scrape_interval_hours }} hours.
+      New listings typically appear in your inbox within a few hours of being posted.
+    </p>
+    <div class="success-actions">
+      <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+      <a href="/" class="btn btn-ghost">Create another search</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

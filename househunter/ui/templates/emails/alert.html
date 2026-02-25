@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: -apple-system, sans-serif; color: #1a1a1a; background: #f5f5f5; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 24px auto; background: #fff; border-radius: 8px; overflow: hidden; }
+    .header { background: #1a1a2e; color: #fff; padding: 20px 24px; }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header p { margin: 4px 0 0; opacity: 0.7; font-size: 13px; }
+    .body { padding: 24px; }
+    .property { border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 16px; overflow: hidden; }
+    .property-img img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .property-body { padding: 16px; }
+    .property-title { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+    .property-meta { font-size: 13px; color: #6b7280; margin-bottom: 8px; }
+    .property-price { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; margin-right: 4px; }
+    .badge-move-in { background: #d1fae5; color: #065f46; }
+    .badge-light-fixer { background: #fef3c7; color: #92400e; }
+    .badge-program { background: #ede9fe; color: #4c1d95; }
+    .btn { display: inline-block; padding: 10px 20px; background: #1a1a2e; color: #fff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 500; }
+    .footer { padding: 16px 24px; background: #f9fafb; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>空き家 HouseHunter</h1>
+      <p>New akiya matches for: {{ profile.name }}</p>
+    </div>
+
+    <div class="body">
+      <p>
+        {% if properties | length == 1 %}
+          A new property matching your search criteria has been found.
+        {% else %}
+          {{ properties | length }} new properties matching your search criteria have been found.
+        {% endif %}
+      </p>
+
+      {% for prop in properties %}
+      <div class="property">
+        {% if prop.images() %}
+        <div class="property-img">
+          <img src="{{ prop.images()[0] }}" alt="{{ prop.title or 'Property' }}" />
+        </div>
+        {% endif %}
+        <div class="property-body">
+          {% if prop.condition_label %}
+          <span class="badge badge-{{ prop.condition_label | replace('_', '-') }}">
+            {{ prop.condition_label | replace("_", " ") | title }}
+          </span>
+          {% endif %}
+          {% if prop.municipality_program %}
+          <span class="badge badge-program">Subsidy available</span>
+          {% endif %}
+
+          <h2 class="property-title">{{ prop.title or prop.address or "Unnamed listing" }}</h2>
+          <p class="property-meta">{{ prop.prefecture or "" }} {{ prop.city or "" }}</p>
+
+          <div class="property-price">
+            {% if prop.is_free %}Free{% elif prop.price %}¥{{ "{:,}".format(prop.price) }}{% else %}Price N/A{% endif %}
+          </div>
+
+          {% if prop.land_area_sqm %}
+          <p style="font-size:13px; color:#6b7280; margin:8px 0 0;">
+            Land: {{ prop.land_area_sqm | int }}㎡
+            {% if prop.building_area_sqm %} | Building: {{ prop.building_area_sqm | int }}㎡{% endif %}
+          </p>
+          {% endif %}
+
+          <p style="margin-top:16px;">
+            <a href="{{ prop.source_url }}" class="btn">View listing &rarr;</a>
+          </p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="footer">
+      <p>You're receiving this because you set up an alert with HouseHunter.
+         <a href="/dashboard/searches">Manage your searches</a>.</p>
+      <p>Data sourced from official Japanese municipal akiya banks.</p>
+    </div>
+  </div>
+</body>
+</html>

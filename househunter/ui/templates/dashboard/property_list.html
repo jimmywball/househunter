@@ -1,0 +1,78 @@
+{% if properties %}
+<div class="property-grid">
+  {% for prop in properties %}
+  <article class="property-card"
+           hx-get="/dashboard/properties/{{ prop.id }}"
+           hx-target="#detail-panel"
+           hx-push-url="/dashboard/properties/{{ prop.id }}">
+    {% if prop.images() %}
+    <div class="property-img">
+      <img src="{{ prop.images()[0] }}" alt="{{ prop.title or 'Property photo' }}" loading="lazy" />
+    </div>
+    {% else %}
+    <div class="property-img property-img--placeholder">
+      <span class="img-placeholder-text">空き家</span>
+    </div>
+    {% endif %}
+
+    <div class="property-card-body">
+      <div class="property-card-meta">
+        <span class="badge badge--{{ prop.condition_label or 'unknown' }}">
+          {{ prop.condition_label | replace("_", " ") | title if prop.condition_label else "Unclassified" }}
+        </span>
+        {% if prop.municipality_program %}
+        <span class="badge badge--program">Subsidy available</span>
+        {% endif %}
+      </div>
+
+      <h3 class="property-card-title">
+        {{ prop.title or prop.address or "Unnamed listing" }}
+      </h3>
+
+      <p class="property-card-location">
+        {{ prop.prefecture or "" }} {{ prop.city or "" }}
+      </p>
+
+      <div class="property-card-stats">
+        <span class="price">
+          {% if prop.is_free %}
+            <strong class="price--free">Free</strong>
+          {% elif prop.price %}
+            ¥{{ "{:,}".format(prop.price) }}
+          {% else %}
+            Price N/A
+          {% endif %}
+        </span>
+        {% if prop.land_area_sqm %}
+        <span class="area">{{ prop.land_area_sqm | int }}㎡ land</span>
+        {% endif %}
+      </div>
+
+      <div class="property-card-footer">
+        <span class="source-tag">{{ prop.source_name | replace("_", " ") }}</span>
+        <a href="{{ prop.source_url }}" target="_blank" class="source-link"
+           onclick="event.stopPropagation()">View source &rarr;</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if properties | length == 20 %}
+<div class="pagination">
+  <button class="btn btn-ghost"
+          hx-get="/dashboard/properties?page={{ page + 1 }}{% if prefecture %}&prefecture={{ prefecture }}{% endif %}{% if max_price %}&max_price={{ max_price }}{% endif %}{% if condition %}&condition={{ condition }}{% endif %}"
+          hx-target="#property-list"
+          hx-swap="outerHTML">
+    Load more &darr;
+  </button>
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state">
+  <p>No properties found. Try broadening your filters, or wait for the next scrape cycle.</p>
+  <p class="hint">Scraper runs every {{ config.scrape_interval_hours if config else 6 }} hours.</p>
+</div>
+{% endif %}
